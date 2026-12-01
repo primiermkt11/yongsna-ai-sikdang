@@ -1,0 +1,11 @@
+# 로컬 검증용 스크린샷 (저장소에는 올리지 않음)
+screenshots/
+
+# OS / 편집기 부산물
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+node_modules/

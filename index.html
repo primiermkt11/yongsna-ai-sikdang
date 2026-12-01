@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🍱 용산AI식당 — 오늘의 메뉴 고르기</title>
+<meta name="description" content="용산역 근처 세 곳(깐부치킨 점심 뷔페 · 사조푸디스트_용산역 · 아이파크 H-cafeteria)의 오늘 점심·저녁 식단을 한 화면에서 보고 고르는 페이지.">
+<meta name="theme-color" content="#FFF9F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120F" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🍱 용산AI식당 — 오늘의 메뉴 고르기">
+<meta property="og:description" content="용산역 근처 3곳의 오늘 점심·저녁 식단을 보고, 오늘 먹을 곳을 골라 두세요.">
+<meta property="og:image" content="assets/kkanbu-menu-photo-900.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FFF9F3;
+  --bg-soft:#FDF1E6;
+  --surface:#FFFFFF;
+  --surface-2:#FFFBF7;
+  --ink:#241C16;
+  --ink-2:#6B5B4E;
+  --ink-3:#97867A;
+  --line:#EADFD3;
+  --line-2:#F3EAE0;
+  --accent:#E4572E;
+  --accent-2:#FF7A50;
+  --accent-soft:#FFF0E6;
+  --green:#227A4C;
+  --green-soft:#E6F5EC;
+  --amber:#9A5B00;
+  --amber-soft:#FFF3D6;
+  --gray-soft:#F1ECE7;
+  --shadow:0 1px 2px rgba(60,38,24,.05), 0 12px 30px -22px rgba(60,38,24,.45);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15100D;
+    --bg-soft:#1D1611;
+    --surface:#211A15;
+    --surface-2:#1B1511;
+    --ink:#F6EEE6;
+    --ink-2:#BDAB9C;
+    --ink-3:#8E7E71;
+    --line:#37291F;
+    --line-2:#2A201A;
+    --accent:#FF7A50;
+    --accent-2:#FF9770;
+    --accent-soft:#3A2118;
+    --green:#67D79B;
+    --green-soft:#16301F;
+    --amber:#F2C066;
+    --amber-soft:#322511;
+    --gray-soft:#2A211B;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px -24px rgba(0,0,0,.9);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 520px at 12% -12%, var(--bg-soft), transparent 70%),
+    radial-gradient(900px 460px at 88% -8%, var(--accent-soft), transparent 72%),
+    var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  min-height:100vh;
+}
+body.has-pick{padding-bottom:88px}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-inner{max-width:1120px;margin:0 auto;padding:12px 16px 12px}
+.brand-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0}
+.brand .logo{font-size:1.45rem;line-height:1;filter:drop-shadow(0 2px 3px rgba(228,87,46,.25))}
+.brand h1{
+  margin:0;font-size:clamp(1.22rem,4.6vw,1.5rem);font-weight:850;letter-spacing:-.035em;
+  background:linear-gradient(120deg,var(--ink) 20%,var(--accent) 120%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.meta{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.date{
+  font-size:.82rem;font-weight:700;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.pill{
+  font-size:.74rem;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;
+  border:1px solid transparent;
+}
+.pill-weekday{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+.pill-weekend{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 26%,transparent)}
+.tagline{margin:6px 0 10px;font-size:.86rem;color:var(--ink-3);font-weight:600}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;
+  max-width:420px;
+}
+.tab{
+  appearance:none;border:0;background:transparent;border-radius:999px;
+  padding:9px 8px;font-size:.95rem;font-weight:800;cursor:pointer;color:var(--ink-2);
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.tab .em{font-size:.95rem}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:0 6px 16px -10px rgba(0,0,0,.7)}
+.tab:active{transform:scale(.985)}
+
+/* ---------- layout ---------- */
+main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 16px}
+.btn-random{
+  appearance:none;cursor:pointer;border:0;border-radius:14px;
+  padding:12px 18px;font-size:.95rem;font-weight:850;color:#fff;
+  background:linear-gradient(135deg,var(--accent) 0%,#F0863A 100%);
+  box-shadow:0 10px 22px -14px var(--accent),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .16s ease,box-shadow .16s ease;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-random:hover{transform:translateY(-1px);box-shadow:0 14px 26px -14px var(--accent)}
+.btn-random:active{transform:translateY(0) scale(.985)}
+.btn-random .dice{font-size:1.05rem;display:inline-block}
+.btn-random.spin .dice{animation:roll .6s ease}
+@keyframes roll{0%{transform:rotate(0)}60%{transform:rotate(360deg) scale(1.15)}100%{transform:rotate(720deg)}}
+.hint{font-size:.82rem;color:var(--ink-3);font-weight:600}
+
+.notice{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);
+  border-radius:16px;padding:12px 14px;margin:0 0 16px;font-size:.86rem;color:var(--ink-2);
+}
+.notice strong{color:var(--ink);font-weight:800}
+.notice .ico{flex:0 0 auto;font-size:1.05rem;line-height:1.35}
+
+.cards{
+  display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  align-items:start;
+}
+.card{
+  position:relative;min-width:0;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 16px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:12px;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.card.is-pick{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent),var(--shadow);
+  background:linear-gradient(180deg,var(--accent-soft) -40%,var(--surface) 42%);
+}
+.card.is-reco{animation:reco 1.1s ease 2}
+@keyframes reco{
+  0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent),var(--shadow)}
+  50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent),0 18px 36px -26px var(--accent)}
+}
+.card.is-off{opacity:.92}
+.card-head{display:flex;align-items:flex-start;gap:8px}
+.card-head h2{
+  margin:0;font-size:1.08rem;font-weight:850;letter-spacing:-.03em;line-height:1.3;min-width:0;
+  overflow-wrap:anywhere;
+}
+.badge{
+  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  font-size:.72rem;font-weight:850;border-radius:999px;padding:5px 9px;white-space:nowrap;
+  border:1px solid transparent;
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-open{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 26%,transparent)}
+.badge-open .dot{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.badge-soon{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 26%,transparent)}
+.badge-off{background:var(--gray-soft);color:var(--ink-3);border-color:var(--line)}
+.badge-wait{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 26%,transparent)}
+.card-sub{margin:-4px 0 0;font-size:.82rem;color:var(--ink-3);font-weight:600;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-size:.74rem;font-weight:750;color:var(--ink-2);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;
+}
+.chip-hours{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent);background:var(--accent-soft)}
+
+.menu{display:flex;flex-direction:column;gap:10px}
+.menu-head{display:flex;align-items:center;gap:8px}
+.menu-title{font-size:.78rem;font-weight:850;color:var(--ink-3);letter-spacing:.02em}
+.menu-title b{color:var(--accent)}
+.group{display:flex;flex-direction:column;gap:5px}
+.group-title{
+  font-size:.72rem;font-weight:850;color:var(--ink-3);letter-spacing:.04em;
+  display:flex;align-items:center;gap:6px;
+}
+.group-title::after{content:"";height:1px;flex:1;background:var(--line-2)}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px 10px}
+.items li{
+  font-size:.92rem;font-weight:650;color:var(--ink);overflow-wrap:anywhere;
+}
+.items li + li::before{content:"·";margin-right:9px;color:var(--ink-3);font-weight:900}
+.items-main li:first-child{font-weight:900}
+.dishes{display:flex;flex-wrap:wrap;gap:6px}
+.dish{
+  font-size:.86rem;font-weight:750;padding:6px 10px;border-radius:10px;
+  background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 82%,var(--ink));
+  border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);
+}
+.dish-main{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 6px 14px -10px var(--accent)}
+.note{font-size:.76rem;color:var(--ink-3);font-weight:600;margin:0}
+.menu-src{font-size:.72rem;color:var(--ink-3);font-weight:600;margin:0}
+.menu-src a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+
+.state{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--surface-2);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;
+}
+.state .ico{font-size:1.1rem;line-height:1.3}
+.state p{margin:0;font-size:.86rem;color:var(--ink-2);font-weight:600;overflow-wrap:anywhere}
+.state b{color:var(--ink);font-weight:850}
+
+.gallery{display:grid;gap:8px}
+.gallery.two{grid-template-columns:1fr 1fr}
+.shot{
+  position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;background:var(--surface-2);cursor:zoom-in;
+  transition:transform .2s ease,border-color .2s ease;
+}
+.shot:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gallery.two .shot{aspect-ratio:3/4}
+.gallery.wide .shot{aspect-ratio:1826/1280}
+.gallery.wide .shot img{object-fit:contain;background:#fff}
+@media (prefers-color-scheme: dark){.gallery.wide .shot img{background:#f7f2ec}}
+.shot:hover img{transform:scale(1.03)}
+.shot-hint{
+  position:absolute;right:8px;bottom:8px;font-size:.68rem;font-weight:800;color:#fff;
+  background:rgba(24,16,12,.62);backdrop-filter:blur(4px);border-radius:999px;padding:3px 8px;
+  opacity:0;transition:opacity .2s ease;
+}
+.shot:hover .shot-hint,.shot:focus-visible .shot-hint{opacity:1}
+.shot-cap{font-size:.72rem;color:var(--ink-3);font-weight:600;margin:0;text-align:center}
+
+.card-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.btn-pick{
+  appearance:none;cursor:pointer;width:100%;
+  padding:12px 14px;border-radius:13px;font-size:.95rem;font-weight:850;
+  background:var(--accent-soft);color:var(--accent);
+  border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);
+  transition:transform .16s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.btn-pick:hover{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.btn-pick:active{transform:scale(.99)}
+.btn-pick[aria-pressed="true"]{
+  background:var(--accent);color:#fff;border-color:transparent;
+  box-shadow:0 12px 24px -16px var(--accent);
+}
+.btn-pick:disabled{
+  cursor:not-allowed;background:var(--gray-soft);color:var(--ink-3);border-color:var(--line);
+  box-shadow:none;
+}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.lnk{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.78rem;font-weight:750;color:var(--ink-2);text-decoration:none;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:6px 9px;
+  overflow-wrap:anywhere;
+}
+.lnk:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.lnk .ext{font-size:.7rem;color:var(--ink-3)}
+.pick-flag{
+  position:absolute;top:-10px;left:16px;
+  font-size:.7rem;font-weight:900;letter-spacing:.01em;color:#fff;
+  background:var(--accent);border-radius:999px;padding:4px 10px;
+  box-shadow:0 8px 16px -10px var(--accent);
+}
+
+/* ---------- sources / footer ---------- */
+.panel{
+  margin:26px 0 8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
+}
+.panel h3{margin:0 0 10px;font-size:.9rem;font-weight:850;letter-spacing:-.01em}
+.panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.panel li{font-size:.82rem;color:var(--ink-2);line-height:1.6;overflow-wrap:anywhere}
+.panel li b{color:var(--ink);font-weight:800}
+.panel a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.foot{max-width:1120px;margin:0 auto;padding:8px 16px 34px;font-size:.74rem;color:var(--ink-3);font-weight:600;text-align:center}
+
+/* ---------- pick bar ---------- */
+.pick-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:transparent;pointer-events:none;
+}
+.pick-bar-inner{
+  pointer-events:auto;max-width:560px;margin:0 auto;
+  display:flex;align-items:center;gap:10px;
+  background:color-mix(in srgb,var(--ink) 94%,transparent);
+  color:var(--bg);border-radius:16px;padding:11px 12px 11px 16px;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.7);
+  animation:slideUp .28s ease;
+}
+@keyframes slideUp{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+.pick-bar-label{font-size:.76rem;font-weight:800;opacity:.72;white-space:nowrap}
+.pick-bar-name{font-size:.92rem;font-weight:850;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-clear{
+  margin-left:auto;flex:0 0 auto;appearance:none;cursor:pointer;
+  background:rgba(255,255,255,.14);border:0;color:inherit;border-radius:10px;
+  font-size:.76rem;font-weight:800;padding:6px 10px;
+}
+.pick-clear:hover{background:rgba(255,255,255,.24)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);
+  z-index:60;max-width:calc(100vw - 24px);
+  background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;
+  font-size:.88rem;font-weight:750;box-shadow:0 18px 40px -18px rgba(0,0,0,.65);
+  animation:dropIn .24s ease;text-align:center;
+}
+@keyframes dropIn{from{transform:translate(-50%,-10px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.toast b{color:var(--accent-2)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(20,13,9,.82);backdrop-filter:blur(6px);animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-figure{
+  position:relative;margin:0;display:flex;flex-direction:column;gap:10px;align-items:center;
+  max-width:min(1100px,96vw);animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-figure img{
+  max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:14px;
+  background:#fff;box-shadow:0 30px 70px -30px #000;
+}
+.modal-figure figcaption{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  color:#fff;font-size:.82rem;font-weight:700;text-align:center;
+}
+.modal-figure figcaption a{color:#FFD9C7;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.modal-close{
+  position:absolute;top:calc(env(safe-area-inset-top) + 4px);right:6px;
+  appearance:none;cursor:pointer;border:0;border-radius:999px;
+  width:42px;height:42px;font-size:1.05rem;font-weight:800;
+  background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px);
+}
+.modal-close:hover{background:rgba(255,255,255,.3)}
+
+@media (max-width:640px){
+  .top-inner{padding:10px 14px}
+  main{padding:12px 14px 4px}
+  .cards{grid-template-columns:1fr}
+  .card{padding:16px}
+  .tagline{margin:4px 0 8px;font-size:.8rem}
+  .tab{padding:8px}
+  .btn-random{width:100%;justify-content:center}
+  .hint{width:100%;text-align:center}
+  .modal-figure img{max-height:70vh}
+}
+@media (min-width:820px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🍱</span>
+        <h1>용산AI식당</h1>
+      </div>
+      <div class="meta">
+        <span class="date" id="todayDate">—</span>
+        <span class="pill" id="dayType">—</span>
+      </div>
+    </div>
+    <p class="tagline">오늘의 메뉴 고르기 · 점심시간 3초 컷</p>
+    <div class="tabs" role="tablist" aria-label="식사 선택">
+      <button class="tab" role="tab" id="tab-lunch" data-meal="lunch" aria-selected="true" aria-controls="cards">
+        <span class="em" aria-hidden="true">☀️</span>점심
+      </button>
+      <button class="tab" role="tab" id="tab-dinner" data-meal="dinner" aria-selected="false" aria-controls="cards">
+        <span class="em" aria-hidden="true">🌙</span>저녁
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="notice" id="staleNotice" hidden>
+    <span class="ico" aria-hidden="true">📌</span>
+    <span id="staleText"></span>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-random" id="randomBtn" type="button">
+      <span class="dice" aria-hidden="true">🎲</span> 오늘 뭐 먹지? 랜덤 추천
+    </button>
+    <span class="hint" id="toolbarHint">먹고 싶은 곳을 <b>오늘 이거 먹기</b>로 찍어 두면 이 브라우저에 저장됩니다.</span>
+  </div>
+
+  <div class="cards" id="cards" role="tabpanel" aria-labelledby="tab-lunch"></div>
+
+  <section class="panel" aria-labelledby="srcTitle">
+    <h3 id="srcTitle">식단 출처 · 기준</h3>
+    <ul id="sourceList"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="footNote">식단은 각 식당이 공개한 게시물을 그대로 옮겨 적었습니다. 재료 소진·행사·휴무로 실제와 다를 수 있으니 방문 전 매장 공지를 확인하세요.</p>
+</footer>
+
+<div class="pick-bar" id="pickBar" hidden>
+  <div class="pick-bar-inner">
+    <span class="pick-bar-label" id="pickBarLabel">오늘의 점심 픽</span>
+    <span class="pick-bar-name" id="pickBarName">—</span>
+    <button class="pick-clear" id="pickClear" type="button">해제</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="메뉴 사진 크게 보기">
+  <div class="modal-backdrop" data-close></div>
+  <figure class="modal-figure">
+    <img id="modalImg" alt="">
+    <figcaption>
+      <span id="modalCap"></span>
+      <a id="modalLink" href="#" target="_blank" rel="noopener">원본 크기로 열기 ↗</a>
+    </figcaption>
+  </figure>
+  <button class="modal-close" id="modalClose" type="button" data-close aria-label="닫기">✕</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- 데이터 ---------------- */
+
+  var DATA_DATE = "2026-12-01";          // 식단 자료의 기준일
+  var WEEK_LABEL = "12월 1주차 주간 메뉴표 (11.30~12.06)";
+  var STORE_KEY = "yongsan-ai-sikdang.picks.v1";
+
+  var RESTAURANTS = [
+    {
+      id: "kkanbu",
+      name: "깐부치킨 점심 뷔페",
+      sub: "용산푸르지오써밋점 · 한강대로 69",
+      tags: ["평일 점심만", "뷔페"],
+      links: [
+        { label: "인스타그램 @kkanbu_buffet", url: "https://www.instagram.com/kkanbu_buffet/", ext: true }
+      ],
+      menus: {
+        lunch: {
+          kind: "dishes",
+          title: "오늘의 뷔페 메뉴",
+          dishes: [
+            { name: "순살 닭갈비", main: true },
+            { name: "잡채" },
+            { name: "생선까스" },
+            { name: "닭개장" },
+            { name: "마카로니샐러드" },
+            { name: "양념 깻잎" },
+            { name: "고사리볶음" },
+            { name: "매실주스 · 간식" },
+            { name: "김치 · 샐러드" }
+          ],
+          note: "* 메뉴 소진 시 변경될 수 있습니다.",
+          src: "인스타그램 @kkanbu_buffet · 2026.12.01(화) 게시물",
+          srcUrl: "https://www.instagram.com/kkanbu_buffet/"
+        },
+        dinner: { kind: "closed", icon: "🌙", text: "<b>저녁은 운영하지 않습니다.</b> 깐부치킨 점심 뷔페는 평일 점심에만 운영해요." }
+      },
+      schedule: "weekday-lunch",
+      gallery: {
+        layout: "two",
+        shots: [
+          { small: "assets/kkanbu-menu-board-480.webp", large: "assets/kkanbu-menu-board-900.webp",
+            w: 480, h: 641, lw: 900, alt: "깐부치킨 2026년 12월 1일 화요일 점심 메뉴판", cap: "12/1(화) 메뉴판" },
+          { small: "assets/kkanbu-menu-photo-480.webp", large: "assets/kkanbu-menu-photo-900.webp",
+            w: 480, h: 480, lw: 900, alt: "깐부치킨 순살 닭갈비 사진", cap: "오늘의 순살 닭갈비" }
+        ]
+      }
+    },
+    {
+      id: "sajo",
+      name: "사조푸디스트_용산역",
+      sub: "용산역 구내식당 · 외부인 이용 가능",
+      tags: ["점심·저녁", "주중·주말", "외부인 6,500원(카드)"],
+      links: [
+        { label: "카카오톡채널 사조푸디스트_용산역", url: "https://pf.kakao.com/_xjWxlxjX", ext: true },
+        { label: "이번 주 메뉴표 글", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115363884", ext: true }
+      ],
+      hours: "중식 11:00~14:00 (외부인 12:15~14:00) · 석식 17:00~19:00",
+      menus: {
+        lunch: {
+          kind: "groups",
+          title: "오늘의 중식",
+          groups: [
+            { title: "한식&일품", items: ["춘천닭갈비볶음", "쌀밥", "팽이된장국", "잡채야묵튀김*머스타드", "상추양파겉절이", "깍두기"], main: true },
+            { title: "일품", items: ["볶음우동", "팽이된장국", "야채튀김&김말이튀김", "수제양파초절임", "추가밥/깍두기"] },
+            { title: "PLUS", items: ["현미밥/그린샐러드&드레싱", "비빔코너/송능"] },
+            { title: "PICK&GO", items: ["콤보세트(단호박샌드위치)"] }
+          ],
+          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/01(화) 열",
+          srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115363884"
+        },
+        dinner: {
+          kind: "groups",
+          title: "오늘의 석식",
+          groups: [
+            { title: "한식&일품", items: ["햄가득부대찌개", "쌀밥", "야채춘권튀김", "새송이장조림", "마카로니콘샐러드", "깍두기"], main: true },
+            { title: "PLUS", items: ["셀프라면/쌀밥/배추김치", "토핑2종(계란,파)/음료"] }
+          ],
+          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/01(화) 열",
+          srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115363884"
+        }
+      },
+      schedule: {
+        closedOn: "매월 2·4째 일요일 휴무",
+        windows: { lunch: [11 * 60, 14 * 60], dinner: [17 * 60, 19 * 60] }
+      },
+      gallery: {
+        layout: "wide",
+        shots: [
+          { small: "assets/sajo-weekly-menu-700.webp", large: "assets/sajo-weekly-menu-1600.webp",
+            w: 700, h: 491, lw: 1600, alt: "사조푸디스트_용산역 주간 메뉴표 11.30~12.06 (조식·중식·석식, 월~일)", cap: "주간 메뉴표 11.30~12.06" }
+        ]
+      }
+    }
+  ];
+
+  var SOURCES = [
+    { name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.01(화) 점심 메뉴 게시물 · 메뉴판·음식 사진 포함", url: "https://www.instagram.com/kkanbu_buffet/" },
+    { name: "사조푸디스트_용산역", detail: "카카오톡채널 「주간 메뉴표(11.30~12.06)」 (2026.11.25 게시) · 조식·중식·석식 표", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115363884" }
+  ];
+
+  var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  /* ---------------- 도우미 ---------------- */
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  var now = new Date();
+  var todayStr = ymd(now);
+  var isWeekendToday = now.getDay() === 0 || now.getDay() === 6;
+  var isDataDay = todayStr === DATA_DATE;
+
+  function fmtMinutes(m) { return pad2(Math.floor(m / 60)) + ":" + pad2(m % 60); }
+
+  /* 영업 상태 */
+  function statusOf(r, meal) {
+    var s = r.schedule;
+
+    if (s === "weekday-lunch") {
+      if (isWeekendToday) return { tone: "off", text: "주말 휴무", note: "" };
+      if (meal === "dinner") return { tone: "off", text: "저녁 미운영", note: "" };
+      return { tone: "open", text: "오늘 운영", note: "평일 점심" };
+    }
+
+    if (s && s.windows) {
+      if (now.getDay() === 0 && [2, 4].indexOf(Math.ceil(now.getDate() / 7)) !== -1) {
+        return { tone: "off", text: "오늘 휴무", note: "2·4째 일요일 휴무" };
+      }
+      var w = s.windows[meal];
+      var m = now.getHours() * 60 + now.getMinutes();
+      if (m < w[0]) return { tone: "soon", text: "운영 전", note: fmtMinutes(w[0]) + "부터" };
+      if (m >= w[1]) return { tone: "off", text: "오늘 운영 종료", note: fmtMinutes(w[1]) + "까지" };
+      return { tone: "open", text: "지금 운영 중", note: fmtMinutes(w[1]) + "까지" };
+    }
+
+    return { tone: "wait", text: "식단 미확인", note: "" };
+  }
+
+  function operates(r, meal) {
+    var st = statusOf(r, meal);
+    return st.tone === "open" || st.tone === "soon";
+  }
+
+  function hasMenu(r, meal) {
+    var k = r.menus[meal] && r.menus[meal].kind;
+    return k === "groups" || k === "dishes";
+  }
+
+  /* ---------------- 상태 저장 ---------------- */
+
+  function loadPicks() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return {};
+      var o = JSON.parse(raw);
+      if (!o || o.date !== todayStr || typeof o.picks !== "object") return {};
+      return o.picks || {};
+    } catch (e) { return {}; }
+  }
+
+  function savePicks(picks) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ date: todayStr, picks: picks })); } catch (e) {}
+  }
+
+  var picks = loadPicks();
+  var meal = "lunch";
+
+  /* ---------------- 렌더 ---------------- */
+
+  function renderHeader() {
+    el("todayDate").textContent = todayStr + " " + WEEKDAYS[now.getDay()];
+    var dt = el("dayType");
+    dt.textContent = isWeekendToday ? "주말" : "주중";
+    dt.className = "pill " + (isWeekendToday ? "pill-weekend" : "pill-weekday");
+
+    if (!isDataDay) {
+      el("staleText").innerHTML = "이 페이지의 식단은 <strong>" + DATA_DATE.replace(/-/g, ".") +
+        "(" + WEEKDAYS[new Date(DATA_DATE + "T12:00:00").getDay()] + ")</strong> 기준 자료예요. " +
+        "오늘은 <strong>" + todayStr + "</strong> — 오늘 식단은 아직 반영되지 않았으니 각 식당 공지를 확인하세요.";
+      el("staleNotice").hidden = false;
+    }
+  }
+
+  function menuHtml(r, meal) {
+    var m = r.menus[meal];
+    if (!m) return "";
+
+    if (m.kind === "closed") {
+      return '<div class="state"><span class="ico" aria-hidden="true">' + (m.icon || "🌙") +
+             '</span><p>' + m.text + "</p></div>";
+    }
+
+    if (m.kind === "dishes") {
+      var chips = m.dishes.map(function (d) {
+        return '<span class="dish' + (d.main ? " dish-main" : "") + '">' + esc(d.name) + "</span>";
+      }).join("");
+      return '<div class="menu">' +
+        '<div class="menu-head"><span class="menu-title">' + esc(m.title) + "</span></div>" +
+        '<div class="dishes">' + chips + "</div>" +
+        (m.note ? '<p class="note">' + esc(m.note) + "</p>" : "") +
+        '<p class="menu-src">출처: <a href="' + m.srcUrl + '" target="_blank" rel="noopener">' + esc(m.src) + "</a></p>" +
+        "</div>";
+    }
+
+    var groups = m.groups.map(function (g) {
+      var li = g.items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+      return '<div class="group"><span class="group-title">' + esc(g.title) + "</span>" +
+        '<ul class="items' + (g.main ? " items-main" : "") + '">' + li + "</ul></div>";
+    }).join("");
+
+    return '<div class="menu">' +
+      '<div class="menu-head"><span class="menu-title">' + esc(m.title) + "</span></div>" +
+      groups +
+      '<p class="menu-src">출처: <a href="' + m.srcUrl + '" target="_blank" rel="noopener">' + esc(m.src) + "</a></p>" +
+      "</div>";
+  }
+
+  function galleryHtml(g) {
+    if (!g) return "";
+    var sizes = g.layout === "two" ? "(max-width: 700px) 44vw, 250px" : "(max-width: 700px) 88vw, 500px";
+    var shots = g.shots.map(function (s) {
+      return '<div>' +
+        '<button class="shot" type="button" data-full="' + s.large + '" data-cap="' + esc(s.cap) + '" data-alt="' + esc(s.alt) + '" aria-label="' + esc(s.cap) + ' 크게 보기">' +
+        '<img src="' + s.small + '" srcset="' + s.small + " " + s.w + 'w, ' + s.large + " " + s.lw + 'w" sizes="' + sizes + '" width="' + s.w + '" height="' + s.h + '" alt="' + esc(s.alt) + '" decoding="async">' +
+        '<span class="shot-hint" aria-hidden="true">크게 보기</span>' +
+        "</button>" +
+        '<p class="shot-cap">' + esc(s.cap) + "</p>" +
+        "</div>";
+    }).join("");
+    return '<div class="gallery ' + (g.layout === "two" ? "two" : "wide") + '">' + shots + "</div>";
+  }
+
+  function cardHtml(r) {
+    var st = statusOf(r, meal);
+    var picked = picks[meal] === r.id;
+    var badgeText = st.text;
+    var badgeTone = st.tone;
+    var badgeTitle = st.note ? ' title="' + esc(st.note) + '"' : "";
+    var canPick = operates(r, meal);
+    var disabled = canPick ? "" : " disabled";
+
+    var tags = (r.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("");
+    if (r.hours) tags = '<span class="chip chip-hours">' + esc(r.hours) + "</span>" + tags;
+    if (r.schedule && r.schedule.closedOn) tags += '<span class="chip">' + esc(r.schedule.closedOn) + "</span>";
+
+    var links = (r.links || []).map(function (l) {
+      return '<a class="lnk" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) +
+             '<span class="ext" aria-hidden="true">↗</span></a>';
+    }).join("");
+
+    return '<article class="card' + (picked ? " is-pick" : "") + (canPick ? "" : " is-off") + '" data-id="' + r.id + '">' +
+      (picked ? '<span class="pick-flag">오늘의 픽 ✓</span>' : "") +
+      '<div class="card-head">' +
+        "<h2>" + esc(r.name) + "</h2>" +
+        '<span class="badge badge-' + badgeTone + '"' + badgeTitle + '><span class="dot" aria-hidden="true"></span>' + esc(badgeText) + "</span>" +
+      "</div>" +
+      '<p class="card-sub">' + esc(r.sub) + "</p>" +
+      '<div class="chips">' + tags + "</div>" +
+      menuHtml(r, meal) +
+      galleryHtml(r.gallery) +
+      '<div class="card-foot">' +
+        '<button class="btn-pick" type="button" data-pick="' + r.id + '" aria-pressed="' + (picked ? "true" : "false") + '"' + disabled + ">" +
+          (picked ? "오늘의 픽 ✓" : (canPick ? "오늘 이거 먹기 ✓" : "오늘은 운영 안 함")) +
+        "</button>" +
+        '<div class="links">' + links + "</div>" +
+      "</div>" +
+    "</article>";
+  }
+
+  function renderCards() {
+    el("cards").innerHTML = RESTAURANTS.map(cardHtml).join("");
+  }
+
+  function renderPickBar() {
+    var id = picks[meal];
+    var bar = el("pickBar");
+    if (!id) { bar.hidden = true; document.body.classList.remove("has-pick"); return; }
+    var r = RESTAURANTS.filter(function (x) { return x.id === id; })[0];
+    el("pickBarLabel").textContent = "오늘의 " + (meal === "lunch" ? "점심" : "저녁") + " 픽";
+    el("pickBarName").textContent = r ? r.name : "";
+    bar.hidden = false;
+    document.body.classList.add("has-pick");
+  }
+
+  function renderSources() {
+    el("sourceList").innerHTML = SOURCES.map(function (s) {
+      return "<li><b>" + esc(s.name) + "</b> — " + esc(s.detail) +
+        ' <a href="' + s.url + '" target="_blank" rel="noopener">열기 ↗</a></li>';
+    }).join("");
+    el("footNote").textContent =
+      "식단은 각 식당이 공개한 게시물을 그대로 옮겨 적었습니다(기준일 " + DATA_DATE.replace(/-/g, ".") +
+      ", " + WEEK_LABEL + "). 재료 소진·행사·휴무로 실제와 다를 수 있으니 방문 전 매장 공지를 확인하세요.";
+  }
+
+  /* ---------------- 동작 ---------------- */
+
+  function setMeal(next) {
+    meal = next;
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.setAttribute("aria-selected", t.dataset.meal === next ? "true" : "false");
+    });
+    var panel = el("cards");
+    panel.setAttribute("aria-labelledby", next === "lunch" ? "tab-lunch" : "tab-dinner");
+    renderCards();
+    renderPickBar();
+    el("toolbarHint").innerHTML = next === "lunch"
+      ? "먹고 싶은 곳을 <b>오늘 이거 먹기</b>로 찍어 두면 이 브라우저에 저장됩니다."
+      : "저녁은 사조푸디스트_용산역에서만 운영해요 · 깐부치킨은 평일 점심만";
+  }
+
+  function togglePick(id) {
+    var r = RESTAURANTS.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    if (picks[meal] === id) {
+      delete picks[meal];
+      toast("픽을 해제했어요");
+    } else {
+      picks[meal] = id;
+      toast("<b>" + esc(r.name) + "</b> 픽! 오늘 " + (meal === "lunch" ? "점심" : "저녁") + "은 여기로 🍽️");
+    }
+    savePicks(picks);
+    renderCards();
+    renderPickBar();
+  }
+
+  var toastTimer = null;
+  function toast(html) {
+    var t = el("toast");
+    t.innerHTML = html;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function randomPick() {
+    var btn = el("randomBtn");
+    btn.classList.remove("spin");
+    void btn.offsetWidth;
+    btn.classList.add("spin");
+
+    var pool = RESTAURANTS.filter(function (r) { return operates(r, meal) && hasMenu(r, meal); });
+    if (!pool.length) pool = RESTAURANTS.filter(function (r) { return operates(r, meal); });
+    if (!pool.length) {
+      toast("지금은 추천할 식당이 없어요 😢");
+      return;
+    }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var card = document.querySelector('.card[data-id="' + pick.id + '"]');
+    if (card) {
+      card.classList.remove("is-reco");
+      void card.offsetWidth;
+      card.classList.add("is-reco");
+      if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { card.classList.remove("is-reco"); }, 2600);
+    }
+    toast("🎲 오늘 " + (meal === "lunch" ? "점심" : "저녁") + "은 <b>" + esc(pick.name) + "</b> 어때요?");
+  }
+
+  /* 사진 크게 보기 */
+  var lastFocus = null;
+  function openModal(btn) {
+    var modal = el("modal");
+    lastFocus = document.activeElement;
+    el("modalImg").src = btn.dataset.full;
+    el("modalImg").alt = btn.dataset.alt || btn.dataset.cap || "";
+    el("modalCap").textContent = btn.dataset.cap || "";
+    el("modalLink").href = btn.dataset.full;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    el("modalClose").focus();
+  }
+  function closeModal() {
+    el("modal").hidden = true;
+    el("modalImg").removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+
+  document.addEventListener("click", function (e) {
+    var tab = e.target.closest(".tab");
+    if (tab) { setMeal(tab.dataset.meal); return; }
+
+    var pickBtn = e.target.closest("[data-pick]");
+    if (pickBtn && !pickBtn.disabled) { togglePick(pickBtn.dataset.pick); return; }
+
+    var shot = e.target.closest(".shot");
+    if (shot) { openModal(shot); return; }
+
+    if (e.target.closest("[data-close]")) { closeModal(); return; }
+
+    if (e.target.id === "randomBtn") { randomPick(); return; }
+
+    if (e.target.id === "pickClear") {
+      delete picks[meal];
+      savePicks(picks);
+      renderCards();
+      renderPickBar();
+      toast("픽을 해제했어요");
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !el("modal").hidden) closeModal();
+    if (el("modal").hidden) return;
+    if (e.key === "Tab") {
+      var f = el("modal").querySelectorAll("button, a[href]");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------------- 시작 ---------------- */
+
+  renderHeader();
+  renderSources();
+  setMeal("lunch");
+})();
+</script>
+</body>
+</html>
