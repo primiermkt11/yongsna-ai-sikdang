@@ -1100,6 +1100,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     if (matjipLoading) return;
     matjipLoading = true;
     matjipError = "";
+    el("matjipRefresh").classList.add("spin");
     renderMatjip();
 
     var url = SHEET_CSV_URL;
@@ -1121,12 +1122,14 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
         matjipLoading = false;
         matjipLoaded = true;
         matjipAt = new Date();
+        el("matjipRefresh").classList.remove("spin");
         buildTagList();
         renderMatjip();
         renderPickBar();
       })
       .catch(function (err) {
         matjipLoading = false;
+        el("matjipRefresh").classList.remove("spin");
         matjipError = (err && err.name === "AbortError")
           ? "응답이 너무 늦어요"
           : ((err && err.message) || "알 수 없는 오류");
@@ -1170,7 +1173,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     var tags = r.tagList.map(function (t) {
       return '<button class="mtag" type="button" data-tag="' + esc(t) + '">' + esc(t) + "</button>";
     }).join("");
-    var mapLink = r.map
+    var mapLink = /^https?:\/\//i.test(r.map)
       ? '<a class="lnk" href="' + esc(r.map) + '" target="_blank" rel="noopener">지도 열기<span class="ext" aria-hidden="true">↗</span></a>'
       : "";
 
