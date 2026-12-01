@@ -349,6 +349,19 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);
 }
 .mcard h2{align-items:center}
+
+/* 맛집 카드 사진 */
+.mphoto{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;margin:0 0 12px;border-radius:12px;overflow:hidden;background:var(--surface-2);cursor:zoom-in}
+.mphoto img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.mphoto:hover img{transform:scale(1.04)}
+.mphoto:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mphoto .cnt{position:absolute;right:8px;bottom:8px;font-size:.7rem;font-weight:850;color:#fff;background:rgba(20,13,9,.6);border-radius:999px;padding:3px 8px;backdrop-filter:blur(4px)}
+.mphoto.is-empty{display:grid;place-items:center;cursor:default;color:var(--ink-3);font-size:.78rem;font-weight:800;letter-spacing:.02em;background:repeating-linear-gradient(135deg,var(--surface-2),var(--surface-2) 9px,var(--surface) 9px,var(--surface) 18px)}
+.mphoto-note{margin:14px 0 0;font-size:.74rem;color:var(--ink-3);font-weight:600;text-align:center}
+.modal-thumbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:min(1100px,92vw)}
+.modal-thumbs button{appearance:none;border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;width:70px;height:52px}
+.modal-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.modal-thumbs button[aria-current="true"]{border-color:#FFD9C7}
 .mrows{display:flex;flex-direction:column;gap:6px}
 .mrow{display:flex;gap:8px;align-items:baseline;font-size:.88rem;min-width:0}
 .mrow .k{
@@ -561,6 +574,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     </div>
 
     <div class="mcards" id="matjipCards"></div>
+    <p class="mphoto-note" id="matjipPhotoNote">사진 출처: 구글·카카오 지도 등록 사진 · 호우섬 사진은 직접 촬영</p>
   </section>
 </main>
 
@@ -582,6 +596,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   <div class="modal-backdrop" data-close></div>
   <figure class="modal-figure">
     <img id="modalImg" alt="">
+    <div class="modal-thumbs" id="modalThumbs" hidden></div>
     <figcaption>
       <span id="modalCap"></span>
       <a id="modalLink" href="#" target="_blank" rel="noopener">원본 크기로 열기 ↗</a>
@@ -985,30 +1000,68 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 
   /* 사진 크게 보기 */
   var lastFocus = null;
-  function openModal(btn) {
-    var modal = el("modal");
+  var mItems = [];
+  var mIndex = 0;
+
+  function renderModal() {
+    var it = mItems[mIndex] || { src: "", cap: "", alt: "" };
+    el("modalImg").src = it.src;
+    el("modalImg").alt = it.alt || it.cap || "";
+    el("modalCap").textContent = it.cap || "";
+    el("modalLink").href = it.src;
+    var th = el("modalThumbs");
+    if (mItems.length > 1) {
+      th.hidden = false;
+      th.innerHTML = mItems.map(function (x, i) {
+        return '<button type="button" data-mthumb="' + i + '" aria-current="' + (i === mIndex ? "true" : "false") +
+          '" aria-label="사진 ' + (i + 1) + '"><img src="' + esc(x.src) + '" alt="" loading="lazy" decoding="async"></button>';
+      }).join("");
+    } else {
+      th.hidden = true;
+      th.innerHTML = "";
+    }
+  }
+
+  function showModal(items, idx) {
+    if (!items || !items.length) return;
+    mItems = items;
+    mIndex = idx || 0;
     lastFocus = document.activeElement;
-    el("modalImg").src = btn.dataset.full;
-    el("modalImg").alt = btn.dataset.alt || btn.dataset.cap || "";
-    el("modalCap").textContent = btn.dataset.cap || "";
-    el("modalLink").href = btn.dataset.full;
-    modal.hidden = false;
+    renderModal();
+    el("modal").hidden = false;
     document.body.style.overflow = "hidden";
     el("modalClose").focus();
   }
+
+  function openModal(btn) {
+    showModal([{ src: btn.dataset.full, cap: btn.dataset.cap || "", alt: btn.dataset.alt || "" }], 0);
+  }
+
+  function openMatjipPhoto(key) {
+    var r = matjipRows.filter(function (x) { return x.key === key; })[0];
+    if (!r || !r.photoList || !r.photoList.length) return;
+    var n = r.photoList.length;
+    showModal(r.photoList.map(function (u, i) {
+      return { src: u, cap: r.displayName + (n > 1 ? " · 사진 " + (i + 1) + "/" + n : ""), alt: r.displayName + " 사진" };
+    }), 0);
+  }
+
   function closeModal() {
     el("modal").hidden = true;
     el("modalImg").removeAttribute("src");
+    el("modalThumbs").innerHTML = "";
+    mItems = [];
     document.body.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   /* ---------------- 용산 맛집 (구글 시트) ---------------- */
 
-  var MCOLS = ["name", "tags", "cat", "menu", "price", "loc", "map"];
+  var MCOLS = ["name", "tags", "cat", "menu", "price", "loc", "map", "photo"];
   var MHEAD = {
     "식당명": "name", "태그": "tags", "카테고리": "cat", "추천메뉴": "menu",
-    "가격대": "price", "위치/메모": "loc", "위치": "loc", "위치메모": "loc", "지도링크": "map", "지도": "map"
+    "가격대": "price", "위치/메모": "loc", "위치": "loc", "위치메모": "loc", "지도링크": "map", "지도": "map",
+    "사진": "photo", "사진링크": "photo", "사진URL": "photo", "이미지": "photo"
   };
 
   var matjipRows = [];
@@ -1056,6 +1109,16 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     return out;
   }
 
+  /* 사진: 쉼표·공백·줄바꿈으로 여러 장 */
+  function splitMedia(s) {
+    return String(s == null ? "" : s).split(/[\s,，;]+/).map(function (u) {
+      return u.trim();
+    }).filter(function (u) { return !!u; }).map(function (u) {
+      if (/^(https?:)?\/\//i.test(u) || u.indexOf("data:") === 0) return u;
+      return u.replace(/^\.?\/+/, "");
+    });
+  }
+
   function rowsToItems(rows) {
     if (!rows.length) return [];
     var head = rows[0].map(function (h) { return String(h == null ? "" : h).trim(); });
@@ -1074,6 +1137,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
         it[k] = (idx != null && cells[idx] != null) ? String(cells[idx]).trim() : "";
       });
       if (!it.name) return;
+      it.photoList = splitMedia(it.photo);
       it.tagList = splitTags(it.tags);
       it.example = /^\[예시\]/.test(it.name);
       it.displayName = it.name.replace(/^\[예시\]\s*/, "");
@@ -1176,9 +1240,17 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     var mapLink = /^https?:\/\//i.test(r.map)
       ? '<a class="lnk" href="' + esc(r.map) + '" target="_blank" rel="noopener">지도 열기<span class="ext" aria-hidden="true">↗</span></a>'
       : "";
+    var photos = r.photoList || [];
+    var photoBlock = photos.length
+      ? '<button class="mphoto" type="button" data-mphoto="' + esc(r.key) + '" aria-label="' + esc(r.displayName) + ' 사진 ' + photos.length + '장 크게 보기">' +
+          '<img src="' + esc(photos[0]) + '" alt="' + esc(r.displayName) + ' 사진" loading="lazy" decoding="async">' +
+          (photos.length > 1 ? '<span class="cnt">사진 ' + photos.length + '장</span>' : "") +
+        "</button>"
+      : '<div class="mphoto is-empty" aria-hidden="true">사진 없음</div>';
 
     return '<article class="card mcard' + (picked ? " is-pick" : "") + '" data-key="' + esc(r.key) + '">' +
       (picked ? '<span class="pick-flag">오늘의 픽 ✓</span>' : "") +
+      photoBlock +
       '<div class="card-head">' +
         "<h2>" + hx(r.displayName, q) + "</h2>" +
         (r.example ? '<span class="badge-example">예시</span>' : "") +
@@ -1227,7 +1299,12 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       tagsEl.classList.remove("is-empty");
       var chips = '<button class="tagchip" type="button" data-tag="전체" aria-pressed="' +
         (matjipTag === "전체" ? "true" : "false") + '">전체<span class="cnt">' + matjipRows.length + "</span></button>";
-      chips += matjipTags.map(function (t) {
+      var shown = matjipTags.filter(function (t) { return t.n >= 2; }).slice(0, 18);
+      if (matjipTag !== "전체" && !shown.some(function (t) { return t.tag === matjipTag; })) {
+        var cur = matjipTags.filter(function (t) { return t.tag === matjipTag; })[0];
+        if (cur) shown = [cur].concat(shown);
+      }
+      chips += shown.map(function (t) {
         return '<button class="tagchip" type="button" data-tag="' + esc(t.tag) + '" aria-pressed="' +
           (matjipTag === t.tag ? "true" : "false") + '">#' + esc(t.tag) + '<span class="cnt">' + t.n + "</span></button>";
       }).join("");
@@ -1339,6 +1416,12 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     var shot = e.target.closest(".shot");
     if (shot) { openModal(shot); return; }
 
+    var mph = e.target.closest("[data-mphoto]");
+    if (mph) { openMatjipPhoto(mph.dataset.mphoto); return; }
+
+    var thumb = e.target.closest("[data-mthumb]");
+    if (thumb) { mIndex = parseInt(thumb.dataset.mthumb, 10) || 0; renderModal(); return; }
+
     if (e.target.closest("[data-close]")) { closeModal(); return; }
 
     if (e.target.id === "randomBtn") { randomPick(); return; }
@@ -1355,6 +1438,11 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !el("modal").hidden) closeModal();
     if (el("modal").hidden) return;
+    if (mItems.length > 1 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+      mIndex = (mIndex + (e.key === "ArrowRight" ? 1 : mItems.length - 1)) % mItems.length;
+      renderModal();
+      return;
+    }
     if (e.key === "Tab") {
       var f = el("modal").querySelectorAll("button, a[href]");
       if (!f.length) return;
