@@ -110,17 +110,17 @@ button{font:inherit;color:inherit}
 .pill-weekend{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 26%,transparent)}
 .tagline{margin:6px 0 10px;font-size:.86rem;color:var(--ink-3);font-weight:600}
 .tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;
   background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;
-  max-width:420px;
+  max-width:470px;width:100%;
 }
 .tab{
-  appearance:none;border:0;background:transparent;border-radius:999px;
-  padding:9px 8px;font-size:.95rem;font-weight:800;cursor:pointer;color:var(--ink-2);
+  appearance:none;border:0;background:transparent;border-radius:999px;min-width:0;
+  padding:9px 4px;font-size:clamp(.79rem,2.85vw,.95rem);font-weight:800;cursor:pointer;color:var(--ink-2);
   transition:background .18s ease,color .18s ease,transform .18s ease;
-  display:flex;align-items:center;justify-content:center;gap:6px;
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
 }
-.tab .em{font-size:.95rem}
+.tab .em{font-size:clamp(.82rem,3vw,1rem);line-height:1}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:0 6px 16px -10px rgba(0,0,0,.7)}
 .tab:active{transform:scale(.985)}
 
@@ -289,6 +289,101 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   box-shadow:0 8px 16px -10px var(--accent);
 }
 
+/* ---------- matjip (용산 맛집) ---------- */
+.mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.mhead h2{margin:0;font-size:1rem;font-weight:850;letter-spacing:-.03em}
+.mhead .mcount{font-size:.76rem;font-weight:750;color:var(--ink-3)}
+.mactions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn-sheet,.btn-refresh{
+  appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+  font-size:.78rem;font-weight:800;text-decoration:none;white-space:nowrap;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  border-radius:999px;padding:7px 12px;
+  transition:transform .16s ease,border-color .18s ease,color .18s ease,background .18s ease;
+}
+.btn-sheet{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+.btn-sheet:hover,.btn-refresh:hover{transform:translateY(-1px)}
+.btn-refresh:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.btn-refresh.spin .ico{display:inline-block;animation:roll .7s ease}
+.msub{margin:0 0 12px;font-size:.8rem;color:var(--ink-3);font-weight:600}
+
+.search-wrap{position:relative;margin:0 0 10px}
+.search-input{
+  appearance:none;width:100%;border:1.5px solid var(--line);background:var(--surface);
+  border-radius:14px;padding:13px 46px 13px 40px;font-size:.95rem;font-weight:700;color:var(--ink);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.search-input::placeholder{color:var(--ink-3);font-weight:600}
+.search-input::-webkit-search-cancel-button,.search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.search-input:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.92rem;pointer-events:none;opacity:.65}
+.search-clear{
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);
+  appearance:none;border:0;cursor:pointer;width:32px;height:32px;border-radius:999px;
+  background:var(--gray-soft);color:var(--ink-2);font-size:.8rem;font-weight:800;
+}
+.search-clear:hover{background:var(--line)}
+
+.tagbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tagchip{
+  appearance:none;cursor:pointer;white-space:nowrap;
+  font-size:.78rem;font-weight:800;border-radius:999px;padding:6px 11px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;
+}
+.tagchip:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line));color:var(--accent)}
+.tagchip:active{transform:scale(.97)}
+.tagchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:transparent}
+.tagchip .cnt{font-size:.7rem;font-weight:700;opacity:.62;margin-left:4px;font-variant-numeric:tabular-nums}
+.tagbar.is-empty{display:none}
+
+.mcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.mcard{position:relative}
+.badge-example{
+  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  font-size:.7rem;font-weight:850;border-radius:999px;padding:4px 9px;white-space:nowrap;
+  background:var(--amber-soft);color:var(--amber);
+  border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);
+}
+.mcard h2{align-items:center}
+.mrows{display:flex;flex-direction:column;gap:6px}
+.mrow{display:flex;gap:8px;align-items:baseline;font-size:.88rem;min-width:0}
+.mrow .k{
+  flex:0 0 auto;min-width:44px;text-align:center;
+  font-size:.71rem;font-weight:850;color:var(--ink-3);letter-spacing:.01em;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:2px 7px;
+}
+.mrow .v{font-weight:700;color:var(--ink-2);overflow-wrap:anywhere;min-width:0}
+.mrow .v.is-strong{color:var(--ink);font-weight:800}
+.mrow .v.is-price{color:color-mix(in srgb,var(--accent) 85%,var(--ink));font-weight:800}
+.mstack{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mrow .v a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.hit{background:color-mix(in srgb,var(--accent) 22%,transparent);border-radius:4px;padding:0 1px;color:inherit}
+.mtag{appearance:none;cursor:pointer;font:inherit;font-size:.74rem;font-weight:800;border-radius:8px;padding:3px 8px;
+  color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line)}
+.mtag:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+.mtag::before{content:"#";opacity:.55;margin-right:1px}
+.mstate{margin:2px 0 0}
+.mstate.is-error{background:var(--amber-soft);border-style:solid;border-color:color-mix(in srgb,var(--amber) 30%,transparent)}
+.mstate .ico{flex:0 0 auto}
+.mstate .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mstate a{color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.mempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px;text-align:center}
+.mempty .big{font-size:2.1rem;line-height:1}
+.mempty b{font-size:.96rem}
+.mempty p{margin:0;font-size:.84rem;color:var(--ink-3);font-weight:600}
+.mempty button{
+  margin-top:4px;appearance:none;cursor:pointer;border-radius:11px;padding:9px 14px;
+  font-size:.82rem;font-weight:800;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
+}
+.mempty button:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+.drawer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:.78rem;color:var(--ink-3);font-weight:650}
+.drawer .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent)}
+.drawer.is-error .dot{background:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 18%,transparent)}
+
 /* ---------- sources / footer ---------- */
 .panel{
   margin:26px 0 8px;background:var(--surface);border:1px solid var(--line);
@@ -367,6 +462,11 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   .top-inner{padding:10px 14px}
   main{padding:12px 14px 4px}
   .cards{grid-template-columns:1fr}
+  .mcards{grid-template-columns:1fr}
+  .tagbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-bottom:10px}
+  .tagbar::-webkit-scrollbar{display:none}
+  .tagchip{flex:0 0 auto}
+  .mhead .mactions{margin-left:0;width:100%}
   .card{padding:16px}
   .tagline{margin:4px 0 8px;font-size:.8rem}
   .tab{padding:8px}
@@ -396,19 +496,23 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
         <span class="pill" id="dayType">—</span>
       </div>
     </div>
-    <p class="tagline">오늘의 메뉴 고르기 · 점심시간 3초 컷</p>
-    <div class="tabs" role="tablist" aria-label="식사 선택">
-      <button class="tab" role="tab" id="tab-lunch" data-meal="lunch" aria-selected="true" aria-controls="cards">
+    <p class="tagline">오늘의 메뉴 고르기 · 용산 맛집까지 한 화면</p>
+    <div class="tabs" role="tablist" aria-label="메뉴 · 맛집 선택">
+      <button class="tab" role="tab" id="tab-lunch" data-tab="lunch" data-meal="lunch" aria-selected="true" aria-controls="mealPanel">
         <span class="em" aria-hidden="true">☀️</span>점심
       </button>
-      <button class="tab" role="tab" id="tab-dinner" data-meal="dinner" aria-selected="false" aria-controls="cards">
+      <button class="tab" role="tab" id="tab-dinner" data-tab="dinner" data-meal="dinner" aria-selected="false" aria-controls="mealPanel">
         <span class="em" aria-hidden="true">🌙</span>저녁
+      </button>
+      <button class="tab" role="tab" id="tab-matjip" data-tab="matjip" aria-selected="false" aria-controls="matjipPanel">
+        <span class="em" aria-hidden="true">📍</span>용산 맛집
       </button>
     </div>
   </div>
 </header>
 
 <main>
+  <div id="mealPanel" role="tabpanel" aria-labelledby="tab-lunch">
   <div class="notice" id="staleNotice" hidden>
     <span class="ico" aria-hidden="true">📌</span>
     <span id="staleText"></span>
@@ -421,11 +525,42 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     <span class="hint" id="toolbarHint">먹고 싶은 곳을 <b>오늘 이거 먹기</b>로 찍어 두면 이 브라우저에 저장됩니다.</span>
   </div>
 
-  <div class="cards" id="cards" role="tabpanel" aria-labelledby="tab-lunch"></div>
+  <div class="cards" id="cards"></div>
 
   <section class="panel" aria-labelledby="srcTitle">
     <h3 id="srcTitle">식단 출처 · 기준</h3>
     <ul id="sourceList"></ul>
+  </section>
+  </div>
+
+  <section id="matjipPanel" role="tabpanel" aria-labelledby="tab-matjip" hidden>
+    <div class="mhead">
+      <h2>📍 용산 맛집 리스트</h2>
+      <span class="mcount" id="matjipCount"></span>
+      <div class="mactions">
+        <a class="btn-sheet" id="sheetEditLink" href="https://docs.google.com/spreadsheets/d/1GhVu98fXPa1gdKXv2-HCkjMfJppwJVZHbo5VA9R2-KA/edit" target="_blank" rel="noopener">시트에서 수정 <span aria-hidden="true">↗</span></a>
+        <button class="btn-refresh" id="matjipRefresh" type="button"><span class="ico" aria-hidden="true">↻</span> 새로고침</button>
+      </div>
+    </div>
+    <p class="msub">구글 시트에 적은 내용이 이 화면에 그대로 나옵니다 · 편집은 <b>시트에서 수정 ↗</b></p>
+    <div class="drawer" id="matjipDrawer"><span class="dot" aria-hidden="true"></span><span id="matjipDrawerText">시트 연결 확인 중…</span></div>
+
+    <div class="search-wrap">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input class="search-input" id="matjipSearch" type="search" placeholder="식당명 · 태그 · 메뉴 · 위치 검색" autocomplete="off" enterkeyhint="search" aria-label="맛집 검색">
+      <button class="search-clear" id="matjipSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+
+    <div class="tagbar" id="matjipTags" role="group" aria-label="태그 필터"></div>
+
+    <div class="toolbar">
+      <button class="btn-random" id="matjipRandom" type="button">
+        <span class="dice" aria-hidden="true">🎲</span> 맛집 랜덤 추천
+      </button>
+      <span class="hint" id="matjipHint">오늘 갈 곳이 안 정해졌으면 랜덤으로 하나.</span>
+    </div>
+
+    <div class="mcards" id="matjipCards"></div>
   </section>
 </main>
 
@@ -464,6 +599,13 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   var DATA_DATE = "2026-12-01";          // 식단 자료의 기준일
   var WEEK_LABEL = "12월 1주차 주간 메뉴표 (11.30~12.06)";
   var STORE_KEY = "yongsan-ai-sikdang.picks.v1";
+
+  /* 구글 시트 (용산 맛집 리스트) — 서버·API키 없이 gviz CSV로 바로 읽음 */
+  var SHEET_ID = "1GhVu98fXPa1gdKXv2-HCkjMfJppwJVZHbo5VA9R2-KA";
+  var SHEET_GID = "0";
+  var SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit";
+  var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+    "/gviz/tq?tqx=out:csv&gid=" + SHEET_GID;
 
   var RESTAURANTS = [
     {
@@ -627,6 +769,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 
   var picks = loadPicks();
   var meal = "lunch";
+  var TAB = "lunch";
 
   /* ---------------- 렌더 ---------------- */
 
@@ -735,12 +878,18 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   }
 
   function renderPickBar() {
-    var id = picks[meal];
     var bar = el("pickBar");
+    var id = TAB === "matjip" ? picks.matjip : picks[meal];
     if (!id) { bar.hidden = true; document.body.classList.remove("has-pick"); return; }
-    var r = RESTAURANTS.filter(function (x) { return x.id === id; })[0];
-    el("pickBarLabel").textContent = "오늘의 " + (meal === "lunch" ? "점심" : "저녁") + " 픽";
-    el("pickBarName").textContent = r ? r.name : "";
+    if (TAB === "matjip") {
+      var mr = matjipRows.filter(function (x) { return x.key === id; })[0];
+      el("pickBarLabel").textContent = "오늘의 맛집 픽";
+      el("pickBarName").textContent = mr ? mr.displayName : id;
+    } else {
+      var r = RESTAURANTS.filter(function (x) { return x.id === id; })[0];
+      el("pickBarLabel").textContent = "오늘의 " + (meal === "lunch" ? "점심" : "저녁") + " 픽";
+      el("pickBarName").textContent = r ? r.name : "";
+    }
     bar.hidden = false;
     document.body.classList.add("has-pick");
   }
@@ -750,20 +899,35 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       return "<li><b>" + esc(s.name) + "</b> — " + esc(s.detail) +
         ' <a href="' + s.url + '" target="_blank" rel="noopener">열기 ↗</a></li>';
     }).join("");
-    el("footNote").textContent =
-      "식단은 각 식당이 공개한 게시물을 그대로 옮겨 적었습니다(기준일 " + DATA_DATE.replace(/-/g, ".") +
-      ", " + WEEK_LABEL + "). 재료 소진·행사·휴무로 실제와 다를 수 있으니 방문 전 매장 공지를 확인하세요.";
+    updateFoot();
+  }
+
+  function updateFoot() {
+    el("footNote").textContent = TAB === "matjip"
+      ? "맛집 목록은 구글 시트 「용산AI식당_맛집리스트」에서 직접 고칩니다. 시트를 고치고 새로고침 ↻을 누르면 바로 반영됩니다."
+      : "식단은 각 식당이 공개한 게시물을 그대로 옮겨 적었습니다(기준일 " + DATA_DATE.replace(/-/g, ".") +
+        ", " + WEEK_LABEL + "). 재료 소진·행사·휴무로 실제와 다를 수 있으니 방문 전 매장 공지를 확인하세요.";
   }
 
   /* ---------------- 동작 ---------------- */
 
-  function setMeal(next) {
-    meal = next;
+  function setTab(next) {
+    TAB = next;
     document.querySelectorAll(".tab").forEach(function (t) {
-      t.setAttribute("aria-selected", t.dataset.meal === next ? "true" : "false");
+      t.setAttribute("aria-selected", t.dataset.tab === next ? "true" : "false");
     });
-    var panel = el("cards");
-    panel.setAttribute("aria-labelledby", next === "lunch" ? "tab-lunch" : "tab-dinner");
+    var isMat = next === "matjip";
+    el("mealPanel").hidden = isMat;
+    el("matjipPanel").hidden = !isMat;
+    el("mealPanel").setAttribute("aria-labelledby", next === "dinner" ? "tab-dinner" : "tab-lunch");
+    updateFoot();
+    if (isMat) {
+      if (!matjipLoaded && !matjipLoading) loadMatjip(false);
+      renderMatjip();
+      renderPickBar();
+      return;
+    }
+    meal = next;
     renderCards();
     renderPickBar();
     el("toolbarHint").innerHTML = next === "lunch"
@@ -839,11 +1003,332 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  /* ---------------- 용산 맛집 (구글 시트) ---------------- */
+
+  var MCOLS = ["name", "tags", "cat", "menu", "price", "loc", "map"];
+  var MHEAD = {
+    "식당명": "name", "태그": "tags", "카테고리": "cat", "추천메뉴": "menu",
+    "가격대": "price", "위치/메모": "loc", "위치": "loc", "위치메모": "loc", "지도링크": "map", "지도": "map"
+  };
+
+  var matjipRows = [];
+  var matjipTags = [];
+  var matjipLoading = false;
+  var matjipLoaded = false;
+  var matjipError = "";
+  var matjipAt = null;
+  var matjipQuery = "";
+  var matjipTag = "전체";
+
+  function fmtTime(d) { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+
+  /* 따옴표·줄바꿈·쉼표가 들어 있는 셀까지 살리는 작은 CSV 파서 */
+  function parseCsv(text) {
+    var rows = [], row = [], cell = "", q = false, i = 0, c;
+    text = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+    while (i < text.length) {
+      c = text.charAt(i);
+      if (q) {
+        if (c === '"') {
+          if (text.charAt(i + 1) === '"') { cell += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        cell += c; i++; continue;
+      }
+      if (c === '"') { q = true; i++; continue; }
+      if (c === ",") { row.push(cell); cell = ""; i++; continue; }
+      if (c === "\r") { i++; continue; }
+      if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; i++; continue; }
+      cell += c; i++;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  /* 태그: 쉼표 · 공백 · # · 슬래시 기준으로 나눠 중복 제거 */
+  function splitTags(s) {
+    var out = [], seen = {};
+    String(s == null ? "" : s).split(/[,，;\/|#·、]+|\s+/).forEach(function (t) {
+      t = String(t).replace(/^#+/, "").trim();
+      if (!t || seen[t]) return;
+      seen[t] = 1; out.push(t);
+    });
+    return out;
+  }
+
+  function rowsToItems(rows) {
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return String(h == null ? "" : h).trim(); });
+    var map = {}, hasHead = false;
+    head.forEach(function (h, idx) {
+      var k = MHEAD[h] || MHEAD[h.replace(/\s/g, "")];
+      if (k && !(k in map)) { map[k] = idx; hasHead = true; }
+    });
+    if (!hasHead) { MCOLS.forEach(function (k, i) { map[k] = i; }); }
+
+    var items = [];
+    rows.slice(hasHead ? 1 : 0).forEach(function (cells) {
+      var it = {};
+      MCOLS.forEach(function (k) {
+        var idx = map[k];
+        it[k] = (idx != null && cells[idx] != null) ? String(cells[idx]).trim() : "";
+      });
+      if (!it.name) return;
+      it.tagList = splitTags(it.tags);
+      it.example = /^\[예시\]/.test(it.name);
+      it.displayName = it.name.replace(/^\[예시\]\s*/, "");
+      it.key = it.name;
+      items.push(it);
+    });
+    return items;
+  }
+
+  function buildTagList() {
+    var counts = {}, order = [];
+    matjipRows.forEach(function (r) {
+      r.tagList.forEach(function (t) {
+        if (!(t in counts)) { counts[t] = 0; order.push(t); }
+        counts[t]++;
+      });
+    });
+    order.sort(function (a, b) { return counts[b] - counts[a]; });
+    matjipTags = order.map(function (t) { return { tag: t, n: counts[t] }; });
+    if (matjipTag !== "전체" && order.indexOf(matjipTag) === -1) matjipTag = "전체";
+  }
+
+  function loadMatjip(bust) {
+    if (matjipLoading) return;
+    matjipLoading = true;
+    matjipError = "";
+    renderMatjip();
+
+    var url = SHEET_CSV_URL;
+    var opts = { cache: bust ? "no-store" : "default" };
+    if (bust) url += "&_=" + Date.now();
+    if (typeof AbortController !== "undefined") {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000);
+    }
+
+    fetch(url, opts)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .then(function (txt) {
+        matjipRows = rowsToItems(parseCsv(txt));
+        matjipLoading = false;
+        matjipLoaded = true;
+        matjipAt = new Date();
+        buildTagList();
+        renderMatjip();
+        renderPickBar();
+      })
+      .catch(function (err) {
+        matjipLoading = false;
+        matjipError = (err && err.name === "AbortError")
+          ? "응답이 너무 늦어요"
+          : ((err && err.message) || "알 수 없는 오류");
+        renderMatjip();
+      });
+  }
+
+  function filteredMatjip() {
+    var q = matjipQuery.trim().toLowerCase();
+    return matjipRows.filter(function (r) {
+      if (matjipTag !== "전체" && r.tagList.indexOf(matjipTag) === -1) return false;
+      if (!q) return true;
+      var hay = [r.displayName, r.tags, r.cat, r.menu, r.price, r.loc].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function hx(text, q) {
+    var s = esc(text);
+    if (!q) return s;
+    var safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    try { return s.replace(new RegExp("(" + safe + ")", "gi"), '<mark class="hit">$1</mark>'); }
+    catch (e) { return s; }
+  }
+
+  function menuRows(r, q) {
+    if (!r.menu) return "";
+    var parts = r.menu.split(/\s*\/\s*/).filter(function (s) { return s; });
+    if (parts.length <= 1) {
+      return '<div class="mrow"><span class="k">추천</span><span class="v is-strong">' + hx(r.menu, q) + "</span></div>";
+    }
+    var lines = parts.map(function (p) {
+      return '<span class="v is-strong">' + hx(p, q) + "</span>";
+    }).join("");
+    return '<div class="mrow"><span class="k">추천</span><span class="mstack">' + lines + "</span></div>";
+  }
+
+  function matjipCard(r) {
+    var picked = picks.matjip === r.key;
+    var q = matjipQuery.trim();
+    var tags = r.tagList.map(function (t) {
+      return '<button class="mtag" type="button" data-tag="' + esc(t) + '">' + esc(t) + "</button>";
+    }).join("");
+    var mapLink = r.map
+      ? '<a class="lnk" href="' + esc(r.map) + '" target="_blank" rel="noopener">지도 열기<span class="ext" aria-hidden="true">↗</span></a>'
+      : "";
+
+    return '<article class="card mcard' + (picked ? " is-pick" : "") + '" data-key="' + esc(r.key) + '">' +
+      (picked ? '<span class="pick-flag">오늘의 픽 ✓</span>' : "") +
+      '<div class="card-head">' +
+        "<h2>" + hx(r.displayName, q) + "</h2>" +
+        (r.example ? '<span class="badge-example">예시</span>' : "") +
+      "</div>" +
+      (r.cat ? '<p class="card-sub">' + hx(r.cat, q) + "</p>" : "") +
+      (tags ? '<div class="chips">' + tags + "</div>" : "") +
+      '<div class="mrows">' +
+        menuRows(r, q) +
+        (r.price ? '<div class="mrow"><span class="k">가격</span><span class="v is-price">' + hx(r.price, q) + "</span></div>" : "") +
+        (r.loc ? '<div class="mrow"><span class="k">위치</span><span class="v">' + hx(r.loc, q) + "</span></div>" : "") +
+      "</div>" +
+      '<div class="card-foot">' +
+        '<button class="btn-pick" type="button" data-matjip-pick="' + esc(r.key) + '" aria-pressed="' + (picked ? "true" : "false") + '">' +
+          (picked ? "오늘의 픽 ✓" : "오늘 이거 먹기 ✓") +
+        "</button>" +
+        (mapLink ? '<div class="links">' + mapLink + "</div>" : "") +
+      "</div>" +
+    "</article>";
+  }
+
+  function renderMatjip() {
+    var cardsEl = el("matjipCards");
+    var tagsEl = el("matjipTags");
+    var cntEl = el("matjipCount");
+    var dr = el("matjipDrawer"), drt = el("matjipDrawerText");
+
+    if (matjipLoading) {
+      dr.className = "drawer";
+      drt.textContent = "구글 시트에서 불러오는 중…";
+    } else if (matjipError) {
+      dr.className = "drawer is-error";
+      drt.textContent = "시트를 못 불러왔어요 · " + matjipError;
+    } else if (matjipAt) {
+      dr.className = "drawer";
+      drt.textContent = "구글 시트 연결됨 · " + fmtTime(matjipAt) + " 기준 " + matjipRows.length + "곳";
+    } else {
+      dr.className = "drawer";
+      drt.textContent = "시트 연결 확인 중…";
+    }
+
+    if (!matjipRows.length) {
+      tagsEl.innerHTML = "";
+      tagsEl.classList.add("is-empty");
+      cntEl.textContent = "";
+    } else {
+      tagsEl.classList.remove("is-empty");
+      var chips = '<button class="tagchip" type="button" data-tag="전체" aria-pressed="' +
+        (matjipTag === "전체" ? "true" : "false") + '">전체<span class="cnt">' + matjipRows.length + "</span></button>";
+      chips += matjipTags.map(function (t) {
+        return '<button class="tagchip" type="button" data-tag="' + esc(t.tag) + '" aria-pressed="' +
+          (matjipTag === t.tag ? "true" : "false") + '">#' + esc(t.tag) + '<span class="cnt">' + t.n + "</span></button>";
+      }).join("");
+      tagsEl.innerHTML = chips;
+    }
+
+    var list = filteredMatjip();
+    cntEl.textContent = !matjipRows.length ? "" :
+      (list.length === matjipRows.length ? matjipRows.length + "곳" : list.length + " / " + matjipRows.length + "곳");
+
+    if (matjipLoading && !matjipRows.length) {
+      cardsEl.innerHTML = '<div class="state mstate"><span class="ico" aria-hidden="true">⏳</span>' +
+        "<p><b>구글 시트에서 맛집 목록을 불러오는 중…</b></p></div>";
+      return;
+    }
+    if (matjipError && !matjipRows.length) {
+      cardsEl.innerHTML = '<div class="state mstate is-error"><span class="ico" aria-hidden="true">⚠️</span>' +
+        "<p><b>시트를 불러오지 못했어요.</b> " + esc(matjipError) +
+        "<br>시트가 <b>링크를 아는 누구나 보기</b>로 공유돼 있는지 확인하고, <b>새로고침 ↻</b>을 눌러 주세요." +
+        '<div class="acts"><a href="' + SHEET_EDIT_URL + '" target="_blank" rel="noopener">시트 열기 ↗</a></div></p></div>';
+      return;
+    }
+    if (!matjipRows.length) {
+      cardsEl.innerHTML = '<div class="state mstate mempty"><span class="big" aria-hidden="true">📝</span>' +
+        "<b>아직 시트에 맛집이 없어요</b><p>「시트에서 수정 ↗」으로 한 줄 추가하면 여기에 바로 나옵니다.</p>" +
+        '<a class="lnk" href="' + SHEET_EDIT_URL + '" target="_blank" rel="noopener">시트에서 추가하기 ↗</a></div>';
+      return;
+    }
+    if (!list.length) {
+      cardsEl.innerHTML = '<div class="state mstate mempty"><span class="big" aria-hidden="true">🔍</span>' +
+        "<b>조건에 맞는 맛집이 없어요</b><p>검색어나 태그를 바꿔 보세요.</p>" +
+        '<button type="button" data-reset>필터 초기화</button></div>';
+      return;
+    }
+    cardsEl.innerHTML = list.map(matjipCard).join("");
+  }
+
+  function setTag(tag) {
+    if (tag !== "전체" && !matjipTags.some(function (t) { return t.tag === tag; })) return;
+    matjipTag = tag;
+    renderMatjip();
+  }
+
+  function resetMatjipFilters() {
+    matjipQuery = "";
+    matjipTag = "전체";
+    var inp = el("matjipSearch");
+    if (inp) inp.value = "";
+    el("matjipSearchClear").hidden = true;
+    renderMatjip();
+  }
+
+  function toggleMatjipPick(key) {
+    if (picks.matjip === key) {
+      delete picks.matjip;
+      toast("픽을 해제했어요");
+    } else {
+      picks.matjip = key;
+      var r = matjipRows.filter(function (x) { return x.key === key; })[0];
+      toast("<b>" + esc(r ? r.displayName : key) + "</b> 픽! 오늘은 여기로 🍜");
+    }
+    savePicks(picks);
+    renderMatjip();
+    renderPickBar();
+  }
+
+  function matjipRandom() {
+    var btn = el("matjipRandom");
+    btn.classList.remove("spin");
+    void btn.offsetWidth;
+    btn.classList.add("spin");
+
+    var list = filteredMatjip();
+    if (!list.length) {
+      toast(matjipRows.length ? "지금 조건에 맞는 맛집이 없어요 😢" : "시트에 맛집이 아직 없어요 😢");
+      return;
+    }
+    var pick = list[Math.floor(Math.random() * list.length)];
+    var cards = document.querySelectorAll("#matjipCards .mcard");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].dataset.key !== pick.key) continue;
+      cards[i].classList.remove("is-reco");
+      void cards[i].offsetWidth;
+      cards[i].classList.add("is-reco");
+      if (cards[i].scrollIntoView) cards[i].scrollIntoView({ behavior: "smooth", block: "center" });
+      (function (c) { setTimeout(function () { c.classList.remove("is-reco"); }, 2600); })(cards[i]);
+      break;
+    }
+    toast("🎲 오늘은 <b>" + esc(pick.displayName) + "</b> 어때요?");
+  }
+
   /* ---------------- 이벤트 ---------------- */
 
   document.addEventListener("click", function (e) {
     var tab = e.target.closest(".tab");
-    if (tab) { setMeal(tab.dataset.meal); return; }
+    if (tab) { setTab(tab.dataset.tab || tab.dataset.meal); return; }
+
+    var tagBtn = e.target.closest("[data-tag]");
+    if (tagBtn) { setTag(tagBtn.dataset.tag); return; }
+
+    var mPick = e.target.closest("[data-matjip-pick]");
+    if (mPick) { toggleMatjipPick(mPick.dataset.matjipPick); return; }
+
+    if (e.target.closest("[data-reset]")) { resetMatjipFilters(); return; }
 
     var pickBtn = e.target.closest("[data-pick]");
     if (pickBtn && !pickBtn.disabled) { togglePick(pickBtn.dataset.pick); return; }
@@ -880,7 +1365,20 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 
   renderHeader();
   renderSources();
-  setMeal("lunch");
+  setTab("lunch");
+
+  el("sheetEditLink").href = SHEET_EDIT_URL;
+  el("matjipSearch").addEventListener("input", function () {
+    matjipQuery = el("matjipSearch").value;
+    el("matjipSearchClear").hidden = !matjipQuery;
+    renderMatjip();
+  });
+  el("matjipSearchClear").addEventListener("click", function () {
+    resetMatjipFilters();
+    el("matjipSearch").focus();
+  });
+  el("matjipRefresh").addEventListener("click", function () { loadMatjip(true); });
+  el("matjipRandom").addEventListener("click", matjipRandom);
 })();
 </script>
 </body>
