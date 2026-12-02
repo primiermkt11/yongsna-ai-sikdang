@@ -611,7 +611,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 
   /* ---------------- 데이터 ---------------- */
 
-  var DATA_DATE = "2026-12-01";          // 식단 자료의 기준일
+  var DATA_DATE = "2026-12-02";          // 식단 자료의 기준일
   var WEEK_LABEL = "12월 1주차 주간 메뉴표 (11.30~12.06)";
   var STORE_KEY = "yongsan-ai-sikdang.picks.v1";
 
@@ -629,26 +629,27 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       sub: "용산푸르지오써밋점 · 한강대로 69",
       tags: ["평일 점심만", "뷔페"],
       links: [
-        { label: "인스타그램 @kkanbu_buffet", url: "https://www.instagram.com/kkanbu_buffet/", ext: true }
+        { label: "인스타그램 @kkanbu_buffet", url: "https://www.instagram.com/kkanbu_buffet/", ext: true },
+        { label: "오늘(12/2) 메뉴 게시물", url: "https://www.instagram.com/p/DgZVZovvRWo/", ext: true }
       ],
       menus: {
         lunch: {
           kind: "dishes",
           title: "오늘의 뷔페 메뉴",
           dishes: [
-            { name: "순살 닭갈비", main: true },
-            { name: "잡채" },
-            { name: "생선까스" },
-            { name: "닭개장" },
-            { name: "마카로니샐러드" },
-            { name: "양념 깻잎" },
-            { name: "고사리볶음" },
-            { name: "매실주스 · 간식" },
-            { name: "김치 · 샐러드" }
+            { name: "삼겹보쌈", main: true },
+            { name: "순대 볶음" },
+            { name: "알배추쌈" },
+            { name: "들깨 미역국" },
+            { name: "무말랭이" },
+            { name: "아삭이고추 무침" },
+            { name: "콩나물 무침" },
+            { name: "매실주스, 간식" },
+            { name: "김치, 샐러드" }
           ],
           note: "* 메뉴 소진 시 변경될 수 있습니다.",
-          src: "인스타그램 @kkanbu_buffet · 2026.12.01(화) 게시물",
-          srcUrl: "https://www.instagram.com/kkanbu_buffet/"
+          src: "인스타그램 @kkanbu_buffet · 2026.12.02(수) 게시물",
+          srcUrl: "https://www.instagram.com/p/DgZVZovvRWo/"
         },
         dinner: { kind: "closed", icon: "🌙", text: "<b>저녁은 운영하지 않습니다.</b> 깐부치킨 점심 뷔페는 평일 점심에만 운영해요." }
       },
@@ -656,10 +657,10 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       gallery: {
         layout: "two",
         shots: [
-          { small: "assets/kkanbu-menu-board-480.webp", large: "assets/kkanbu-menu-board-900.webp",
-            w: 480, h: 641, lw: 900, alt: "깐부치킨 2026년 12월 1일 화요일 점심 메뉴판", cap: "12/1(화) 메뉴판" },
-          { small: "assets/kkanbu-menu-photo-480.webp", large: "assets/kkanbu-menu-photo-900.webp",
-            w: 480, h: 480, lw: 900, alt: "깐부치킨 순살 닭갈비 사진", cap: "오늘의 순살 닭갈비" }
+          { small: "assets/kkanbu-1202-board-480.webp", large: "assets/kkanbu-1202-board-900.webp",
+            w: 480, h: 640, lw: 900, alt: "깐부치킨 2026년 12월 2일 수요일 점심 메뉴판 (삼겹보쌈·순대 볶음·알배추쌈·들깨 미역국 등)", cap: "12/2(수) 메뉴판" },
+          { small: "assets/kkanbu-1202-photo-480.webp", large: "assets/kkanbu-1202-photo-900.webp",
+            w: 480, h: 480, lw: 900, alt: "깐부치킨 오늘의 삼겹보쌈 사진", cap: "오늘의 삼겹보쌈" }
         ]
       }
     },
@@ -678,22 +679,23 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
           kind: "groups",
           title: "오늘의 중식",
           groups: [
-            { title: "한식&일품", items: ["춘천닭갈비볶음", "쌀밥", "팽이된장국", "잡채야묵튀김*머스타드", "상추양파겉절이", "깍두기"], main: true },
-            { title: "일품", items: ["볶음우동", "팽이된장국", "야채튀김&김말이튀김", "수제양파초절임", "추가밥/깍두기"] },
-            { title: "PLUS", items: ["현미밥/그린샐러드&드레싱", "비빔코너/송능"] },
-            { title: "PICK&GO", items: ["콤보세트(단호박샌드위치)"] }
+            { title: "춘천특식", items: ["(탕)강릉교동짬뽕", "계란볶음밥", "갈비교자만두튀김", "멕시칸샐러드", "레몬해초무침", "파김치"], main: true },
+            { title: "플러스바", items: ["현미밥/그린샐러드&드레싱", "비빔코너/송능"] },
+            { title: "PICK&GO", items: ["돈까스샐러드"] },
+            { title: "셀프라면", items: ["셀프라면/쌀밥/배추김치", "토핑2종(계란,파)/음료"] }
           ],
-          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/01(화) 열",
+          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/02(수) 열",
           srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115363884"
         },
         dinner: {
           kind: "groups",
           title: "오늘의 석식",
           groups: [
-            { title: "한식&일품", items: ["햄가득부대찌개", "쌀밥", "야채춘권튀김", "새송이장조림", "마카로니콘샐러드", "깍두기"], main: true },
-            { title: "PLUS", items: ["셀프라면/쌀밥/배추김치", "토핑2종(계란,파)/음료"] }
+            { title: "한식&일품", items: ["바지락해물술국", "쌀밥", "온두부찜", "들기름볶음김치", "오이지무침", "깍두기"], main: true },
+            { title: "플러스바", items: ["현미밥/송능"] },
+            { title: "셀프라면", items: ["셀프라면/쌀밥/배추김치", "토핑2종(계란,파)/음료"] }
           ],
-          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/01(화) 열",
+          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/02(수) 열",
           srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115363884"
         }
       },
@@ -712,7 +714,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   ];
 
   var SOURCES = [
-    { name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.01(화) 점심 메뉴 게시물 · 메뉴판·음식 사진 포함", url: "https://www.instagram.com/kkanbu_buffet/" },
+    { name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.02(수) 점심 메뉴 게시물 · 메뉴판·음식 사진 포함", url: "https://www.instagram.com/p/DgZVZovvRWo/" },
     { name: "사조푸디스트_용산역", detail: "카카오톡채널 「주간 메뉴표(11.30~12.06)」 (2026.11.25 게시) · 조식·중식·석식 표", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115363884" }
   ];
 
@@ -806,9 +808,13 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     var m = r.menus[meal];
     if (!m) return "";
 
-    if (m.kind === "closed") {
-      return '<div class="state"><span class="ico" aria-hidden="true">' + (m.icon || "🌙") +
+    if (m.kind === "closed" || m.kind === "pending") {
+      var stateHtml = '<div class="state"><span class="ico" aria-hidden="true">' + (m.icon || "🌙") +
              '</span><p>' + m.text + "</p></div>";
+      if (m.kind === "pending" && m.src) {
+        stateHtml += '<p class="menu-src">출처: <a href="' + m.srcUrl + '" target="_blank" rel="noopener">' + esc(m.src) + "</a></p>";
+      }
+      return stateHtml;
     }
 
     if (m.kind === "dishes") {
