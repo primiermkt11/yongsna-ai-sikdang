@@ -636,8 +636,8 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 
   /* ---------------- 데이터 ---------------- */
 
-  var DATA_DATE = "2026-12-10";          // 식단 자료의 기준일
-  var WEEK_LABEL = "12월 2주차 주간 메뉴표 (12.07~12.12)";
+  var DATA_DATE = "2026-12-14";          // 식단 자료의 기준일
+  var WEEK_LABEL = "12월 3주차 주간 메뉴표 (12.14~12.20)";
   var STORE_KEY = "yongsan-ai-sikdang.picks.v1";
 
   /* 구글 시트 (용산 맛집 리스트) — 서버·API키 없이 gviz CSV로 바로 읽음 */
@@ -694,8 +694,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       tags: ["점심·저녁", "주중·주말", "외부인 6,500원(카드)"],
       links: [
         { label: "카카오톡채널 사조푸디스트_용산역", url: "https://pf.kakao.com/_xjWxlxjX", ext: true },
-        { label: "이번 주 메뉴표(12.07~12.12) · 12/4 소식", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115474594", ext: true },
-        { label: "다음 주 메뉴표(12.14~12.20) · 12/9 소식", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687", ext: true }
+        { label: "주간 메뉴표(12.14~12.20) · 12/9 소식", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687", ext: true }
       ],
       hours: "중식 11:00~14:00 (외부인 12:15~14:00) · 석식 17:00~19:00",
       menus: {
@@ -703,25 +702,25 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
           kind: "groups",
           title: "오늘의 중식",
           groups: [
-            { title: "한식 (오늘의 한식&중식)", items: ["불맛오돈불고기", "쌀밥", "달걀파국", "양배추쌈*쌈장", "콩나물무침", "배추김치"], main: true },
-            { title: "일품", items: ["해물짬뽕덮밥", "달걀파국", "군만두튀김", "반달단무지", "쌀밥/배추김치"] },
+            { title: "한식 (한식&일품)", items: ["고추장제육불고기", "쌀밥", "시래기콩가루된장국", "미나리새송이감자조림", "유자청무생채", "배추김치"], main: true },
+            { title: "일품", items: ["마파두부덮밥", "시래기콩가루된장국", "유린기", "단무지오복지무침", "추가밥/배추김치"] },
             { title: "플러스바", items: ["현미밥/그린샐러드&드레싱", "비빔코너/송능"] },
-            { title: "PICK&GO", items: ["콤보세트(햄치즈샌드위치)"] },
+            { title: "PICK&GO", items: ["치킨텐더샐러드"] },
             { title: "셀프라면", items: ["셀프라면/쌀밥/배추김치", "토핑2종(계란,파)/음료"] }
           ],
-          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/10(목) 열",
-          srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115474594"
+          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/14(월) 열",
+          srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687"
         },
         dinner: {
           kind: "groups",
           title: "오늘의 석식",
           groups: [
-            { title: "한식&일품", items: ["꼬치어묵잔치국수", "쌀밥", "두반장두부조림", "콩마요샐러드", "쪽갓무생채", "배추김치"], main: true },
+            { title: "한식&일품", items: ["쇠고기해장국", "쌀밥", "비엔나야채볶음", "참나물오이무침", "쌈다시마*초장", "배추김치"], main: true },
             { title: "플러스바", items: ["현미밥/송능"] },
             { title: "셀프라면", items: ["셀프라면/쌀밥/배추김치", "토핑2종(계란,파)/음료"] }
           ],
-          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/10(목) 열",
-          srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115474594"
+          src: "카카오톡채널 「사조푸디스트_용산역」 주간 메뉴표 · 12/14(월) 열",
+          srcUrl: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687"
         }
       },
       schedule: {
@@ -731,8 +730,8 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       gallery: {
         layout: "wide",
         shots: [
-          { small: "assets/sajo-weekly-1207-1212-700.webp", large: "assets/sajo-weekly-1207-1212-1600.webp",
-            w: 700, h: 491, lw: 1600, alt: "사조푸디스트_용산역 주간 메뉴표 12.07~12.12 (조식·중식·석식, 월~일)", cap: "주간 메뉴표 12.07~12.12 (12/10 기준)" }
+          { small: "assets/sajo-weekly-1214-1220-700.webp", large: "assets/sajo-weekly-1214-1220-1600.webp",
+            w: 700, h: 491, lw: 1600, alt: "사조푸디스트_용산역 주간 메뉴표 12.14~12.20 (조식·중식·석식, 월~일)", cap: "주간 메뉴표 12.14~12.20 (12/9 소식)" }
         ]
       }
     }
@@ -740,7 +739,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 
   var SOURCES = [
     { short: "인스타그램 @kkanbu_buffet", name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.10(목) 점심 뷔페 메뉴판 게시물", url: "https://www.instagram.com/p/DgrRsBjpPHX/" },
-    { short: "카카오채널 사조푸디스트_용산역", name: "사조푸디스트_용산역", detail: "카카오톡채널 12/4 소식 · 주간 메뉴표(12.07~12.12)의 12/10(목) 열 (최신 12/9 소식은 다음 주 메뉴표 12.14~12.20)", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115474594" }
+    { short: "카카오채널 사조푸디스트_용산역", name: "사조푸디스트_용산역", detail: "카카오톡채널 12/9 소식 · 주간 메뉴표(12.14~12.20)의 12/14(월) 열", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687" }
   ];
 
   var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -822,9 +821,12 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
     dt.className = "pill " + (isWeekendToday ? "pill-weekend" : "pill-weekday");
 
     if (!isDataDay) {
-      el("staleText").innerHTML = "이 페이지의 식단은 <strong>" + DATA_DATE.replace(/-/g, ".") +
-        "(" + WEEKDAYS[new Date(DATA_DATE + "T12:00:00").getDay()] + ")</strong> 기준 자료예요. " +
-        "오늘은 <strong>" + todayStr + "</strong> — 오늘 식단은 아직 반영되지 않았으니 각 식당 공지를 확인하세요.";
+      var dStr = DATA_DATE.replace(/-/g, ".") + "(" + WEEKDAYS[new Date(DATA_DATE + "T12:00:00").getDay()] + ")";
+      el("staleText").innerHTML = DATA_DATE > todayStr
+        ? "이 페이지의 식단은 <strong>" + dStr + "</strong>부터 적용되는 주간 메뉴표예요. " +
+          "오늘은 <strong>" + todayStr + "</strong> — 오늘 식단은 각 식당 공지를 확인하세요."
+        : "이 페이지의 식단은 <strong>" + dStr + "</strong> 기준 자료예요. " +
+          "오늘은 <strong>" + todayStr + "</strong> — 오늘 식단은 아직 반영되지 않았으니 각 식당 공지를 확인하세요.";
       el("staleNotice").hidden = false;
     }
   }
