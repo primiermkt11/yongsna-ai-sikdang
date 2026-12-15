@@ -419,7 +419,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 .panel.src-top li{font-size:.92rem;line-height:1.4;min-width:0;display:flex}
 .panel.src-top a{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:8px;width:100%;aspect-ratio:1/1;padding:16px 14px;
+  gap:6px;width:100%;aspect-ratio:1/1;padding:16px 14px;
   border-radius:16px;border:1px solid var(--line);
   background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:850;
   text-align:center;overflow-wrap:anywhere;word-break:keep-all;
@@ -431,13 +431,17 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 }
 .panel.src-top a:active{transform:scale(.985)}
 .panel.src-top a .go{position:absolute;top:9px;right:11px;color:var(--accent);font-weight:900;font-size:.9rem;line-height:1;flex:0 0 auto}
-.panel.src-top a .src-ico{font-size:1.8rem;line-height:1;filter:drop-shadow(0 2px 3px rgba(228,87,46,.18))}
-.panel.src-top a .src-name{display:block;max-width:100%}
+.panel.src-top a .src-ico{font-size:1.9rem;line-height:1;filter:drop-shadow(0 2px 3px rgba(228,87,46,.18))}
+.panel.src-top a .src-kind{font-size:.72rem;font-weight:800;color:var(--ink-3);line-height:1.2;letter-spacing:0}
+.panel.src-top a .src-name{display:block;max-width:100%;font-size:.98rem;font-weight:850;line-height:1.28}
+.panel.src-top a:hover .src-kind{color:color-mix(in srgb,var(--accent) 70%,var(--ink-3))}
 @media (max-width:640px){
   .panel.src-top{padding:11px;margin:0 0 12px}
   .panel.src-top ul{gap:8px}
   .panel.src-top li{font-size:.86rem}
-  .panel.src-top a{padding:14px 11px;gap:7px;border-radius:14px}
+  .panel.src-top a{padding:14px 11px;gap:6px;border-radius:14px}
+  .panel.src-top a .src-ico{font-size:1.7rem}
+  .panel.src-top a .src-name{font-size:.92rem}
   .panel.src-top a .go{top:7px;right:9px;font-size:.85rem}
 }
 .foot{max-width:1120px;margin:0 auto;padding:8px 16px 34px;font-size:.74rem;color:var(--ink-3);font-weight:600;text-align:center}
@@ -746,8 +750,8 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   ];
 
   var SOURCES = [
-    { ico: "📷", short: "인스타그램 @kkanbu_buffet", name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.10(목) 점심 뷔페 메뉴판 게시물", url: "https://www.instagram.com/p/DgrRsBjpPHX/" },
-    { ico: "💬", short: "카카오채널 사조푸디스트_용산역", name: "사조푸디스트_용산역", detail: "카카오톡채널 12/9 소식 · 주간 메뉴표(12.14~12.20)의 12/14(월) 열", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687" }
+    { ico: "📷", kind: "인스타그램", label: "@kkanbu_buffet", short: "인스타그램 @kkanbu_buffet", name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.10(목) 점심 뷔페 메뉴판 게시물", url: "https://www.instagram.com/p/DgrRsBjpPHX/" },
+    { ico: "💬", kind: "카카오채널", label: "사조푸디스트_용산역", short: "카카오채널 사조푸디스트_용산역", name: "사조푸디스트_용산역", detail: "카카오톡채널 12/9 소식 · 주간 메뉴표(12.14~12.20)의 12/14(월) 열", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687" }
   ];
 
   var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -956,7 +960,8 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       return '<li><a href="' + s.url + '" target="_blank" rel="noopener"' +
         ' title="' + esc(full) + '" aria-label="' + esc(full) + ' (새 창)">' +
         (s.ico ? '<span class="src-ico" aria-hidden="true">' + s.ico + '</span>' : '') +
-        '<span class="src-name">' + esc(s.short) + '</span>' +
+        (s.kind ? '<span class="src-kind">' + esc(s.kind) + '</span>' : '') +
+        '<span class="src-name">' + esc(s.label || s.short) + '</span>' +
         '<span class="go" aria-hidden="true">↗</span></a></li>';
     }).join("");
     updateFoot();
