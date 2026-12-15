@@ -431,6 +431,8 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
 }
 .panel.src-top a:active{transform:scale(.985)}
 .panel.src-top a .go{position:absolute;top:9px;right:11px;color:var(--accent);font-weight:900;font-size:.9rem;line-height:1;flex:0 0 auto}
+.panel.src-top a .src-ico{font-size:1.8rem;line-height:1;filter:drop-shadow(0 2px 3px rgba(228,87,46,.18))}
+.panel.src-top a .src-name{display:block;max-width:100%}
 @media (max-width:640px){
   .panel.src-top{padding:11px;margin:0 0 12px}
   .panel.src-top ul{gap:8px}
@@ -744,8 +746,8 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
   ];
 
   var SOURCES = [
-    { short: "인스타그램 @kkanbu_buffet", name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.10(목) 점심 뷔페 메뉴판 게시물", url: "https://www.instagram.com/p/DgrRsBjpPHX/" },
-    { short: "카카오채널 사조푸디스트_용산역", name: "사조푸디스트_용산역", detail: "카카오톡채널 12/9 소식 · 주간 메뉴표(12.14~12.20)의 12/14(월) 열", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687" }
+    { ico: "📷", short: "인스타그램 @kkanbu_buffet", name: "깐부치킨 점심 뷔페 (@kkanbu_buffet)", detail: "인스타그램 2026.12.10(목) 점심 뷔페 메뉴판 게시물", url: "https://www.instagram.com/p/DgrRsBjpPHX/" },
+    { ico: "💬", short: "카카오채널 사조푸디스트_용산역", name: "사조푸디스트_용산역", detail: "카카오톡채널 12/9 소식 · 주간 메뉴표(12.14~12.20)의 12/14(월) 열", url: "https://pf.kakao.com/_xjWxlxjX/contents/posts/115535687" }
   ];
 
   var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -953,7 +955,9 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 8px}
       var full = s.name + " — " + s.detail;
       return '<li><a href="' + s.url + '" target="_blank" rel="noopener"' +
         ' title="' + esc(full) + '" aria-label="' + esc(full) + ' (새 창)">' +
-        esc(s.short) + '<span class="go" aria-hidden="true">↗</span></a></li>';
+        (s.ico ? '<span class="src-ico" aria-hidden="true">' + s.ico + '</span>' : '') +
+        '<span class="src-name">' + esc(s.short) + '</span>' +
+        '<span class="go" aria-hidden="true">↗</span></a></li>';
     }).join("");
     updateFoot();
   }
